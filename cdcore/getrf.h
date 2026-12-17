@@ -24,7 +24,7 @@ namespace LCPP {
 
 		GETRF() {}
 
-		void operator()(NUMCPP::FastMatrix<T> A, NUMCPP::Sequence<T> pivots);
+		void operator()(NUMCPP::MatrixView<T> A, NUMCPP::Sequence<T> pivots);
 
 	private:
 
@@ -33,7 +33,7 @@ namespace LCPP {
 	};
 
 	template<typename T>
-	void GETRF<T>::operator()(NUMCPP::FastMatrix<T> A, NUMCPP::Sequence<T> pivots) {
+	void GETRF<T>::operator()(NUMCPP::MatrixView<T> A, NUMCPP::Sequence<T> pivots) {
 		if (A.isEmpty())
 			return;
 		int m = A.getNrows(), n = A.getNcols;

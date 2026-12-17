@@ -7,11 +7,11 @@
 namespace LCPP {
 
 	enum Triangular {
-		Lower, Upper
+		LOWER, UPPER
 	};
 
 	enum Side {
-		Left, Right
+		LEFT, RIGHT
 	};
 
 	struct lcpp_exception : std::exception {

@@ -36,7 +36,7 @@ namespace LCPP {
 
         GETF2() {}
 
-        void operator()(NUMCPP::FastMatrix<T> A, NUMCPP::Sequence<T> pivots);
+        void operator()(NUMCPP::MatrixView<T> A, NUMCPP::Sequence<T> pivots);
 
         void operator() (int m, int n, T* A, int lda, int* piv);
 
@@ -51,7 +51,7 @@ namespace LCPP {
     };
 
     template<typename T>
-    void GETF2<T>::operator()(NUMCPP::FastMatrix<T> A, NUMCPP::Sequence<T> pivots) {
+    void GETF2<T>::operator()(NUMCPP::MatrixView<T> A, NUMCPP::Sequence<T> pivots) {
         m_info = 0;
         if (A.isEmpty())
             return;
@@ -63,8 +63,8 @@ namespace LCPP {
         }
         else if (n == 1) {
             //Use unblocked code for one column case
-            T sfmin = NUMCPP::CONSTANTS<T>::safe_min;
-            T zero = NUMCPP::CONSTANTS<T>::zero, one = NUMCPP::CONSTANTS<T>::one;
+            T sfmin = NUMCPP::CONSTANTS<T>::SAFE_MIN;
+            T zero = NUMCPP::CONSTANTS<T>::ZERO, one = NUMCPP::CONSTANTS<T>::ONE;
             // Find pivot and test for singularity
             NUMCPP::Sequence<T>col = A.column(0);
             int imax = col.imax();
@@ -86,7 +86,7 @@ namespace LCPP {
             int n1 = std::min(m, n) / 2;
             int n2 = n - n1;
             GETF2<T> rgtrf2;
-            NUMCPP::FastMatrix A1 = A.left(n1);
+            NUMCPP::MatrixView A1 = A.left(n1);
             rgtrf2(A1, pivots.left(n1));
             if (m_info == 0 && rgtrf2.m_info > 0)
                 m_info = rgtrf2.m_info;
@@ -106,9 +106,9 @@ namespace LCPP {
             throw lcpp_exception("getrf2", m_info);
         if (m == 0 || n == 0)
             return;
-        T sfmin = NUMCPP::CONSTANTS<T>::safe_min;
-        T zero = NUMCPP::CONSTANTS<T>::zero;
-        T one = NUMCPP::CONSTANTS<T>::one;
+        T sfmin = NUMCPP::CONSTANTS<T>::SAFE_MIN;
+        T zero = NUMCPP::CONSTANTS<T>::ZERO;
+        T one = NUMCPP::CONSTANTS<T>::ONE;
         IAMAX<T> iamax;
         SWAP<T> swap;
         GER<T> ger;

@@ -97,10 +97,10 @@ namespace LCPP {
     void SCAL<T>::operator()(int n, T a, T* x, int incx) {
         if (n <= 0 || incx <= 0)
             return;
-        T one = NUMCPP::CONSTANTS<T>::one;
+        T one = NUMCPP::CONSTANTS<T>::ONE;
         if (a == one)
             return;
-        T zero = NUMCPP::CONSTANTS<T>::zero;
+        T zero = NUMCPP::CONSTANTS<T>::ZERO;
         if (incx == 1) {
             if (a == zero) {
                 for (int i = 0; i < n; ++i) {

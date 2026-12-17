@@ -120,56 +120,56 @@ namespace NUMCPP {
         };
 
 
-        Sequence() :m_data(nullptr), m_inc(0), m_n(0) {
+        Sequence() :data(nullptr), inc(0), n(0) {
 
         }
 
-        Sequence(T* p0, T* p1, int inc) :m_data(p0), m_inc(inc) {
-            m_n = (p1 - p0) / inc;
+        Sequence(T* p0, T* p1, int inc) :data(p0), inc(inc) {
+            n = (p1 - p0) / inc;
         }
-        Sequence(T* p0, T* p1) :m_data(p0), m_inc(1), m_n(p1 - p0) {
-        }
-
-        Sequence(T* p0, int n, int inc) :m_data(p0), m_inc(inc), m_n(n) {
+        Sequence(T* p0, T* p1) :data(p0), inc(1), n(p1 - p0) {
         }
 
-        Sequence(T* p0, int n) :m_data(p0), m_inc(1), m_n(n) {
+        Sequence(T* p0, int n, int inc) :data(p0), inc(inc), n(n) {
+        }
+
+        Sequence(T* p0, int n) :data(p0), inc(1), n(n) {
         }
 
         bool isEmpty() const {
-            return m_n == 0;
+            return n == 0;
         }
 
         Iterator begin()const {
-            return Iterator(m_data, m_inc);
+            return Iterator(data, inc);
         }
 
         Iterator end()const {
-            return Iterator(m_data + m_inc * m_n, m_inc);
+            return Iterator(data + inc * n, inc);
         }
 
         ConstIterator cbegin() const {
-            return ConstIterator(m_data, m_inc);
+            return ConstIterator(data, inc);
         }
 
         ConstIterator cend() const {
-            return ConstIterator(m_data + m_inc * m_n, m_inc);
+            return ConstIterator(data + inc * n, inc);
         }
 
         Sequence<T> left(int n)const {
-            return Sequence<T>(m_data, n, m_inc);
+            return Sequence<T>(data, n, inc);
         }
 
         Sequence<T> right(int n)const {
 
-            return Sequence<T>(m_data + m_inc * (m_n - n), n, m_inc);
+            return Sequence<T>(data + inc * (n - n), n, inc);
         }
 
         Sequence<T> drop(int nl, int nr)const {
             int nc = nl + nr;
-            if (nc >= m_n)
+            if (nc >= n)
                 return Sequence();
-            return Sequence<T>(m_data + m_inc * nl, m_n - nc, m_inc);
+            return Sequence<T>(data + inc * nl, n - nc, inc);
         }
 
         Sequence<T> extend(int nl, int nr)const {
@@ -178,17 +178,17 @@ namespace NUMCPP {
 
         Sequence<T> extract(int start, int n)const {
             int nc = start + n;
-            if (nc >= m_n)
+            if (nc >= n)
                 return Sequence();
-            return Sequence<T>(m_data + m_inc * start, n, m_inc);
+            return Sequence<T>(data + inc * start, n, inc);
         }
 
         Sequence<T> reverse() const {
-            return Sequence<T>(m_data + (m_n - 1) * m_inc, m_n, -m_inc);
+            return Sequence<T>(data + (n - 1) * inc, n, -inc);
         }
 
         T& operator()(int idx)const {
-            return *(m_data + idx * m_inc);
+            return *(data + idx * inc);
         }
 
         void copy(Sequence<T> src)const;
@@ -198,19 +198,19 @@ namespace NUMCPP {
         void rand()const;
 
         int length() const {
-            return m_n;
+            return n;
         }
 
         int increment() const {
-            return m_inc;
+            return inc;
         }
 
         T* start()const {
-            return m_data;
+            return data;
         }
 
         const T* cstart() const {
-            return m_data;
+            return data;
         }
 
         void copyTo(T* buffer)const;
@@ -266,48 +266,48 @@ namespace NUMCPP {
 
         Sequence<T>& slide(int del);
 
-        Sequence<T>& bexpand() {
-            m_data -= m_inc;
-            ++m_n;
+        Sequence<T>& begin_expand() {
+            data -= inc;
+            ++n;
             return *this;
         }
 
-        Sequence<T>& eexpand() {
-            ++m_n;
+        Sequence<T>& end_expand() {
+            ++n;
             return *this;
         }
 
-        Sequence<T>& bshrink() {
-            m_data += m_inc;
-            --m_n;
+        Sequence<T>& begin_shrink() {
+            data += inc;
+            --n;
             return *this;
         }
 
-        Sequence<T>& eshrink() {
-            --m_n;
+        Sequence<T>& end_shrink() {
+            --n;
             return *this;
         }
 
         Sequence<T>& shrink(int nbeg, int nend) {
-            m_data += m_inc * nbeg;
-            m_n -= nbeg + nend;
+            data += inc * nbeg;
+            n -= nbeg + nend;
             return *this;
         }
 
         Sequence<T>& move(int n) {
-            m_data += m_inc * n;
+            data += inc * n;
             return *this;
         }
 
         Sequence<T>& next(int n) {
-            m_data += m_inc * m_n;
-            m_n = n;
+            data += inc * n;
+            n = n;
             return *this;
         }
 
         Sequence<T>& previous(int n) {
-            m_data -= m_inc * n;
-            m_n = n;
+            data -= inc * n;
+            n = n;
             return *this;
         }
 
@@ -327,16 +327,16 @@ namespace NUMCPP {
 
     private:
 
-        T* m_data;
-        int m_inc;
-        int m_n;
+        T* data;
+        int inc;
+        int n;
 
     };
 
 
     template <typename T>
     inline Sequence<T>& Sequence<T>::slide(int del) {
-        m_data += del;
+        data += del;
         return *this;
     }
 
@@ -501,45 +501,45 @@ namespace NUMCPP {
     template<typename T>
     inline void Sequence<T>::copy(Sequence<T> src)const
     {
-        if (m_n == 0)
+        if (n == 0)
             return;
-        T* x = m_data;
-        T* y = src.m_data;
-        T* const e = x + m_inc * m_n;
-        int yinc = src.m_inc;
+        T* x = data;
+        T* y = src.data;
+        T* const e = x + inc * n;
+        int yinc = src.inc;
         while (x != e) {
             *x = *y;
             y += yinc;
-            x += m_inc;
+            x += inc;
         }
     }
 
     template<typename T>
     inline void Sequence<T>::swap(Sequence<T> other)const {
-        if (m_n == 0)
+        if (n == 0)
             return;
-        T* x = m_data;
-        T* y = other.m_data;
-        T* const e = x + m_inc * m_n;
-        int oinc = other.m_inc;
+        T* x = data;
+        T* y = other.data;
+        T* const e = x + inc * n;
+        int oinc = other.inc;
         while (x != e) {
             T tmp = *x;
             *x = *y;
             *y = tmp;
             y += oinc;
-            x += m_inc;
+            x += inc;
         }
     }
 
     template<typename T>
     void NUMCPP::Sequence<T>::copyTo(T* buffer) const {
-        if (m_n == 0)
+        if (n == 0)
             return;
-        T* x = m_data;
-        T* const e = x + m_inc * m_n;
+        T* x = data;
+        T* const e = x + inc * n;
         while (x != e) {
             *buffer++ = *x;
-            x += m_inc;
+            x += inc;
         }
     }
 
@@ -555,10 +555,10 @@ namespace NUMCPP {
         std::random_device rd;
         std::mt19937 mt(rd());
         std::uniform_real_distribution<double> dist(0, 1);
-        double* x = m_data, * const e = x + m_inc * m_n;
+        double* x = data, * const e = x + inc * n;
         while (e != x) {
             *x = dist(mt);
-            x += m_inc;
+            x += inc;
         }
     }
 
@@ -569,9 +569,9 @@ namespace NUMCPP {
 
     template<typename T>
     void Sequence<T>::mul(int n, T value, T* x, int incx) {
-        if (value == NUMCPP::CONSTANTS<T>::one)
+        if (value == NUMCPP::CONSTANTS<T>::ONE)
             return;
-        if (value == NUMCPP::CONSTANTS<T>::zero) {
+        if (value == NUMCPP::CONSTANTS<T>::ZERO) {
             set(n, value, x, incx);
             return;
         }
@@ -582,33 +582,33 @@ namespace NUMCPP {
 
     template<typename T>
     void Sequence<T>::mul(T value)const {
-        if (value == NUMCPP::CONSTANTS<T>::one)
+        if (value == NUMCPP::CONSTANTS<T>::ONE)
             return;
-        if (value == NUMCPP::CONSTANTS<T>::zero) {
+        if (value == NUMCPP::CONSTANTS<T>::ZERO) {
             set(value);
             return;
         }
-        T* x = m_data, * const e = x + m_inc * m_n;
+        T* x = data, * const e = x + inc * n;
         while (e != x) {
             *x *= value;
-            x += m_inc;
+            x += inc;
         }
     }
 
     template<typename T>
     void Sequence<T>::add(T value)const {
-        if (value == NUMCPP::CONSTANTS<T>::zero)
+        if (value == NUMCPP::CONSTANTS<T>::ZERO)
             return;
-        T* x = m_data, * const e = x + m_inc * m_n;
+        T* x = data, * const e = x + inc * n;
         while (e != x) {
             *x += value;
-            x += m_inc;
+            x += inc;
         }
     }
 
     template<typename T>
     void Sequence<T>::add(int n, T value, T* x, int incx) {
-        if (value == NUMCPP::CONSTANTS<T>::zero)
+        if (value == NUMCPP::CONSTANTS<T>::ZERO)
             return;
         int imax = incx * n;
         for (int i = 0; i != imax; i += incx)
@@ -624,18 +624,18 @@ namespace NUMCPP {
 
     template<typename T>
     void Sequence<T>::set(T value)const {
-        int imax = m_inc * m_n;
-        for (int i = 0; i != imax; i += m_inc)
-            m_data[i] = value;
+        int imax = inc * n;
+        for (int i = 0; i != imax; i += inc)
+            data[i] = value;
     }
 
     template<typename T>
     void Sequence<T>::addAY(T a, Sequence<T> Y) const {
-        if (a == NUMCPP::CONSTANTS<T>::zero)
+        if (a == NUMCPP::CONSTANTS<T>::ZERO)
             return;
-        int imax = m_inc * m_n;
-        for (int i = 0, j = 0; i != imax; i += m_inc, j += Y.m_inc) {
-            m_data[i] += a * Y.m_data[j];
+        int imax = inc * n;
+        for (int i = 0, j = 0; i != imax; i += inc, j += Y.inc) {
+            data[i] += a * Y.data[j];
         }
     }
 
@@ -646,20 +646,20 @@ namespace NUMCPP {
 
     template<typename T>
     inline T Sequence<T>::sum()const {
-        T s = NUMCPP::CONSTANTS<T>::zero;
-        int imax = m_inc * m_n;
-        for (int i = 0; i != imax; i += m_inc) {
-            s += m_data[i];
+        T s = NUMCPP::CONSTANTS<T>::ZERO;
+        int imax = inc * n;
+        for (int i = 0; i != imax; i += inc) {
+            s += data[i];
         }
         return s;
     }
 
     template<typename T>
     T Sequence<T>::ssq()const {
-        T s = NUMCPP::CONSTANTS<T>::zero;
-        int imax = m_inc * m_n;
-        for (int i = 0; i != imax; i += m_inc) {
-            T cur = m_data[i];
+        T s = NUMCPP::CONSTANTS<T>::ZERO;
+        int imax = inc * n;
+        for (int i = 0; i != imax; i += inc) {
+            T cur = data[i];
             s += cur * cur;
         }
         return s;
@@ -667,12 +667,12 @@ namespace NUMCPP {
 
     template<typename T>
     T Sequence<T>::dot(Sequence<T> Y)const {
-        T s = NUMCPP::CONSTANTS<T>::zero;
-        T* x = m_data, * y = Y.m_data, * const e = x + m_inc * m_n;
+        T s = NUMCPP::CONSTANTS<T>::ZERO;
+        T* x = data, * y = Y.data, * const e = x + inc * n;
         while (e != x) {
             s += *x * *y;
-            x += m_inc;
-            y += Y.m_inc;
+            x += inc;
+            y += Y.inc;
         }
         return s;
     }
@@ -680,9 +680,9 @@ namespace NUMCPP {
     template<typename T>
     template<class Fn>
     T Sequence<T>::accumulate(Fn fn) const {
-        T s = NUMCPP::CONSTANTS<T>::zero;
-        int incx = m_inc;
-        T* x = m_data, * const e = x + incx * m_n;
+        T s = NUMCPP::CONSTANTS<T>::ZERO;
+        int incx = inc;
+        T* x = data, * const e = x + incx * n;
         while (e != x) {
             s = fn(s, *x);
             x += incx;
@@ -692,11 +692,11 @@ namespace NUMCPP {
 
     template<typename T>
     void Sequence<T>::div(T value, bool fast)const {
-        T one = NUMCPP::CONSTANTS<T>::one;
+        T one = NUMCPP::CONSTANTS<T>::ONE;
         if (one == value)
             return;
-        int incx = m_inc;
-        T* x = m_data, * const e = x + incx * m_n;
+        int incx = inc;
+        T* x = data, * const e = x + incx * n;
         if (fast) {
             T inv = one / value;
             while (e != x) {
@@ -714,17 +714,17 @@ namespace NUMCPP {
     template<typename T>
     template<class Fn>
     void Sequence<T>::apply(Fn fn)const {
-        int imax = m_inc * m_n;
-        for (int i = 0; i != imax; i += m_inc) {
-            m_data[i] = fn(m_data[i]);
+        int imax = inc * n;
+        for (int i = 0; i != imax; i += inc) {
+            data[i] = fn(data[i]);
         }
     }
 
     template<typename T>
     void Sequence<T>::chs() const {
-        int imax = m_inc * m_n;
-        for (int i = 0; i != imax; i += m_inc) {
-            m_data[i] = -m_data[i];
+        int imax = inc * n;
+        for (int i = 0; i != imax; i += inc) {
+            data[i] = -data[i];
         }
     }
 
@@ -732,13 +732,13 @@ namespace NUMCPP {
     int Sequence<T>::imax() const {
         if (isEmpty())
             return -1;
-        if (m_n == 1)
+        if (n == 1)
             return 0;
-        int nmax = m_inc * m_n;
-        T cmax = m_data[0];
+        int nmax = inc * n;
+        T cmax = data[0];
         int imax = 0;
-        for (int i = 1; i != nmax; i += m_inc) {
-            T cur = m_data[i];
+        for (int i = 1; i != nmax; i += inc) {
+            T cur = data[i];
             if (cur > cmax) {
                 cmax = cur;
                 imax = i;
@@ -750,13 +750,13 @@ namespace NUMCPP {
     template<typename T>
     T Sequence<T>::max() const {
         if (isEmpty())
-            return NUMCPP::CONSTANTS<T>::zero;
-        if (m_n == 1)
-            return m_data[0];
-        int nmax = m_inc * m_n;
-        T cmax = m_data[0];
-        for (int i = 1; i != nmax; i += m_inc) {
-            T cur = m_data[i];
+            return NUMCPP::CONSTANTS<T>::ZERO;
+        if (n == 1)
+            return data[0];
+        int nmax = inc * n;
+        T cmax = data[0];
+        for (int i = 1; i != nmax; i += inc) {
+            T cur = data[i];
             if (cur > cmax) {
                 cmax = cur;
             }
@@ -768,13 +768,13 @@ namespace NUMCPP {
     int Sequence<T>::imin() const {
         if (isEmpty())
             return -1;
-        if (m_n == 1)
+        if (n == 1)
             return 0;
-        int nmax = m_inc * m_n;
-        T cmin = m_data[0];
+        int nmax = inc * n;
+        T cmin = data[0];
         int imin = 0;
-        for (int i = 1; i != nmax; i += m_inc) {
-            T cur = m_data[i];
+        for (int i = 1; i != nmax; i += inc) {
+            T cur = data[i];
             if (cur > cmin) {
                 cmin = cur;
                 imin = i;
@@ -786,13 +786,13 @@ namespace NUMCPP {
     template<typename T>
     T Sequence<T>::min() const {
         if (isEmpty())
-            return NUMCPP::CONSTANTS<T>::zero;
-        if (m_n == 1)
-            return m_data[0];
-        int nmax = m_inc * m_n;
-        T cmin = m_data[0];
-        for (int i = 1; i != nmax; i += m_inc) {
-            T cur = m_data[i];
+            return NUMCPP::CONSTANTS<T>::ZERO;
+        if (n == 1)
+            return data[0];
+        int nmax = inc * n;
+        T cmin = data[0];
+        for (int i = 1; i != nmax; i += inc) {
+            T cur = data[i];
             if (cur < cmin) {
                 cmin = cur;
             }

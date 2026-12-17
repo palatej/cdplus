@@ -47,24 +47,24 @@ namespace LCPP {
             return;
         LASWP<T> laswp;
         TRSM<T> trsm;
-        T one = NUMCPP::CONSTANTS<T>::one;
+        T one = NUMCPP::CONSTANTS<T>::ONE;
         if (!tA) {
             //  Solve A* X = B.
             //    Apply row interchanges to the right hand sides.
-            laswp(nrhs, b, ldb, 1, n, piv, 1);
+            laswp(nrhs, B, ldb, 1, n, piv, 1);
             // Solve L * X = B, overwriting B with X.
-            trsm(Side::Left, Triangular::Lower, false, false, n, nrhs,
+            trsm(Side::LEFT, Triangular::LOWER, false, true, n, nrhs,
                 one, A, lda, B, ldb);
             // Solve U* X = B, overwriting B with X.
-            trsm(Side::Left, Triangular::Upper, false, true, n, nrhs,
+            trsm(Side::LEFT, Triangular::UPPER, false, false, n, nrhs,
                 one, A, lda, B, ldb);
         }
         else {
-            trsm(Side::Left, Triangular::Upper, false, true, n, nrhs,
+            trsm(Side::LEFT, Triangular::UPPER, false, false, n, nrhs,
                 one, A, lda, B, ldb);
-            trsm(Side::Left, Triangular::Lower, false, false, n, nrhs,
+            trsm(Side::LEFT, Triangular::LOWER, false, true, n, nrhs,
                 one, A, lda, B, ldb);
-            laswp(nrhs, b, ldb, 1, n, piv, -1);
+            laswp(nrhs, B, ldb, 1, n, piv, -1);
         }
     }
 }

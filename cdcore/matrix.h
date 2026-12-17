@@ -12,140 +12,144 @@ namespace NUMCPP {
 	class Matrix;
 
 	template <typename T>
-	struct FastMatrix
+	struct MatrixView
 	{
-
-		T& operator()(int r, int c)const {
-			return m_data[r + m_ldim * c];
+		MatrixView(T* data, int lda, int nr, int nc) :
+			data(data), lda(lda), nrows(nr), ncols(nc)
+		{
 		}
 
-		~FastMatrix() {}
+		T& operator()(int r, int c)const {
+			return data[r + lda * c];
+		}
+
+		~MatrixView() {}
 
 		int getNrows() const{
-			return m_nrows;
+			return nrows;
 		}
 
 		int getNcols() const{
-			return m_ncols;
+			return ncols;
 		}
 
 		int getColumnIncrement() const{
-			return m_ldim;
+			return lda;
 		}
 
 		const T* cptr() const{
-			return m_data;
+			return data;
 		}
 
 		T* ptr()const {
-			return m_data;
+			return data;
 		}
 
 		Sequence<T> row(int row) const {
-			return Sequence<T>(m_data + row, m_data + row + m_ldim * m_ncols, m_ldim);
+			return Sequence<T>(data + row, data + row + lda * ncols, lda);
 		}
 
 		Sequence<T> column(int col) const {
-			int start = col * m_ldim;
-			return Sequence<T>(m_data + start, m_data + start + m_nrows);
+			int start = col * lda;
+			return Sequence<T>(data + start, data + start + nrows);
 		}
 
 		Sequence<T> diagonal() const {
-			int n = std::min(m_nrows, m_ncols), inc = 1 + m_ldim;
-			return Sequence<T>(m_data, m_data + inc * n, inc);
+			int n = std::min(nrows, ncols), inc = 1 + lda;
+			return Sequence<T>(data, data + inc * n, inc);
 		}
 
 		Sequence<T> subDiagonal(int pos) const;
 
 		SequenceIterator<T> rowsIterator() const {
-			return SequenceIterator<T>(row(-1), m_nrows, 1);
+			return SequenceIterator<T>(row(-1), nrows, 1);
 		}
 
 		SequenceIterator<T> columnsIterator() const{
-			return SequenceIterator<T>(column(-1), m_ncols, m_ldim);
+			return SequenceIterator<T>(column(-1), ncols, lda);
 		}
 
 		SequenceIterator<T> reverseRowsIterator() const {
-			return SequenceIterator<T>(row(m_nrows), m_nrows, -1);
+			return SequenceIterator<T>(row(nrows), nrows, -1);
 		}
 
 		SequenceIterator<T> reverseColumnsIterator() const {
-			return SequenceIterator<T>(column(m_ncols), m_ncols, -m_ldim);
+			return SequenceIterator<T>(column(ncols), ncols, -lda);
 		}
 
 		bool isEmpty() const{
-			return m_ncols == 0 || m_nrows == 0;
+			return ncols == 0 || nrows == 0;
 		}
 
 		bool isSquare() const{
-			return m_ncols == m_nrows;
+			return ncols == nrows;
 		}
 
-		FastMatrix<T> left(int n) const{
-			return FastMatrix(m_data, m_ldim, m_nrows, n);
+		MatrixView<T> left(int n) const{
+			return MatrixView(data, lda, nrows, n);
 		}
 
-		FastMatrix<T> right(int n) const {
-			int nc = m_ncols - n;
-			return FastMatrix(m_data+m_ldim*nc, m_ldim, m_nrows, n);
+		MatrixView<T> right(int n) const {
+			int nc = ncols - n;
+			return MatrixView(data+lda*nc, lda, nrows, n);
 		}
 
-		FastMatrix<T> top(int n) const{
-			return FastMatrix(m_data, m_ldim, n, m_ncols);
+		MatrixView<T> top(int n) const{
+			return MatrixView(data, lda, n, ncols);
 		}
 
-		FastMatrix<T> bottom(int n) const{
-			int nr = m_nrows - n;
-			return FastMatrix(m_data+nr, m_ldim, n, m_ncols);
+		MatrixView<T> bottom(int n) const{
+			int nr = nrows - n;
+			return MatrixView(data+nr, lda, n, ncols);
 		}
 
-		FastMatrix<T> topLeft(int m, int n) const {
-			return FastMatrix(m_data, m_ldim, m, n);
+		MatrixView<T> topLeft(int m, int n) const {
+			return MatrixView(data, lda, m, n);
 		}
 
-		FastMatrix<T> bottomRight(int m, int n) const {
-			int nc = m_ncols - n;
-			int nr = m_nrows - n;
-			return FastMatrix(m_data + m_ldim * nc+nr, m_ldim, m, n);
+		MatrixView<T> bottomRight(int m, int n) const {
+			int nc = ncols - n;
+			int nr = nrows - n;
+			return MatrixView(data + lda * nc+nr, lda, m, n);
 		}
 
-		FastMatrix<T> extract(int r0, int nr, int c0, int nc)const {
-			return FastMatrix(m_data + m_ldim * c0+r0, m_ldim, nr, nc);
+		MatrixView<T> extract(int r0, int nr, int c0, int nc)const {
+			return MatrixView(data + lda * c0+r0, lda, nr, nc);
 		}
 
 		void set(T value) const{
-			set(m_data, m_ldim, m_nrows, m_ncols, value);
+			set(data, lda, nrows, ncols, value);
 		}
 
-		FastMatrix& bshrink() {
-			m_data += m_ldim + 1;
-			m_nrows--;
-			m_ncols--;
+		MatrixView& bshrink() {
+			data += lda + 1;
+			nrows--;
+			ncols--;
 			return *this;
 		}
 
-		FastMatrix& eshrink() {
-			m_nrows--;
-			m_ncols--;
+		MatrixView& eshrink() {
+			nrows--;
+			ncols--;
 			return *this;
 		}
 
-		FastMatrix& next(int nr, int nc) {
-			m_data += m_ncols * m_ldim+m_nrows;
-			m_nrows = nr;
-			m_ncols = nc;
+		MatrixView& next(int nr, int nc) {
+			data += ncols * lda+nrows;
+			nrows = nr;
+			ncols = nc;
 			return *this;
 		}
 
-		FastMatrix& hnext(int nc) {
-			m_data += m_ncols * m_ldim;
-			m_ncols = nc;
+		MatrixView& hnext(int nc) {
+			data += ncols * lda;
+			ncols = nc;
 			return *this;
 		}
 
-		FastMatrix& vnext(int nr) {
-			m_data += m_nrows;
-			m_nrows = nr;
+		MatrixView& vnext(int nr) {
+			data += nrows;
+			nrows = nr;
 			return *this;
 		}
 
@@ -153,8 +157,14 @@ namespace NUMCPP {
 		template <class Fn>
 		void set(Fn fn)const;
 
+		template <class Fn>
+		void apply(Fn fn)const;
+
+		template <class Fn>
+		void applyAll(Fn fn)const;
+
 		void mul(T value)const {
-			mul(m_data, m_ldim, m_nrows, m_ncols, value);
+			mul(data, lda, nrows, ncols, value);
 		}
 
 		static void set(T* C, int ldc, int m, int n, T value);
@@ -163,18 +173,13 @@ namespace NUMCPP {
 
 
 		template<typename S>
-		friend std::ostream& operator<< (std::ostream& stream, const FastMatrix<S>& matrix);
+		friend std::ostream& operator<< (std::ostream& stream, const MatrixView<S>& matrix);
 
 	private:
 
-		FastMatrix(T* data, int lda, int nrows, int ncols) :
-			m_data(data), m_ldim(lda), m_nrows(nrows), m_ncols(ncols)
-		{ }
+		T* data;
+		int  lda, nrows, ncols;
 
-		T* m_data;
-		int  m_ldim, m_nrows, m_ncols;
-
-		friend Matrix<T>;
 	};
 
 	template<typename T>
@@ -183,37 +188,38 @@ namespace NUMCPP {
 	public:
 
 		Matrix();
-		Matrix(int nrows, int ncols);
+		Matrix(int nr, int nc);
 
 		template<class Fn>
-		Matrix(int nrows, int ncols, Fn fn);
+		Matrix(int nr, int nc, Fn fn);
 
 		Matrix(const Matrix<T>& matrix);
 
 		Matrix<T>& operator=(const Matrix<T>& matrix);
 
+		void copy(const Matrix<T>& matrix);
 
 		virtual ~Matrix();
 
-		FastMatrix<T> all()const;
+		MatrixView<T> all()const;
 
-		FastMatrix<T> extract(int r0, int nr, int c0, int nc)const;
+		MatrixView<T> extract(int r0, int nr, int c0, int nc)const;
 
 		int getNrows()const {
-			return m_nrows;
+			return nrows;
 		}
 
 		int getNcols()const {
-			return m_ncols;
+			return ncols;
 		}
 
 		T& operator()(int r, int c) const{
-			return m_data[r + m_nrows * c];
+			return data[r + nrows * c];
 		}
 
 		template<class Fn>
 		void set(Fn fn)const {
-			FastMatrix<T> a = all();
+			MatrixView<T> a = all();
 			a.set(fn);
 		}
 		
@@ -225,16 +231,16 @@ namespace NUMCPP {
 		int size()const;
 
 		Sequence<T> row(int row)const {
-			return Sequence<T>(m_data + row, m_data + row + m_nrows * m_ncols, m_nrows);
+			return Sequence<T>(data + row, data + row + nrows * ncols, nrows);
 		}
 
 		Sequence<T> column(int col)const {
-			int start = col * m_nrows;
-			return Sequence<T>(m_data + start, m_data + start + m_nrows);
+			int start = col * nrows;
+			return Sequence<T>(data + start, data + start + nrows);
 		}
 
 		template<typename S>
-		friend Matrix<S> transpose(const FastMatrix<S>& M);
+		friend Matrix<S> transpose(const MatrixView<S>& M);
 
 		template<typename S>
 		friend std::ostream& operator<< (std::ostream& stream, const Matrix<S>& matrix);
@@ -242,111 +248,135 @@ namespace NUMCPP {
 	private:
 
 		T* pos(int r, int c)const {
-			return m_data + r + c * m_nrows;
+			return data + r + c * nrows;
 		}
 
-		T* m_data;
-		int m_nrows, m_ncols;
+		T* data;
+		int nrows, ncols;
+
+		static T* alloc(int nrows, int ncols) {
+			int size = nrows * ncols;
+			if (size == 0)
+				return nullptr;
+			else
+				return new T[size];
+		}
 
 	};
 
 	template<typename T>
 	inline Matrix<T>::Matrix() {
-		m_data = NULL;
-		m_nrows = 0;
-		m_ncols = 0;
+		data = nullptr;
+		nrows = 0;
+		ncols = 0;
 	}
 
 	template<typename T>
-	inline FastMatrix<T> Matrix<T>::all() const {
-		return FastMatrix<T>(m_data, m_nrows, m_nrows, m_ncols);
+	inline MatrixView<T> Matrix<T>::all() const {
+		return MatrixView<T>(data, nrows, nrows, ncols);
 	}
 
 	template<typename T>
-	inline FastMatrix<T> Matrix<T>::extract(int r0, int nr, int c0, int nc) const {
-		return FastMatrix<T>(pos(r0, c0), m_nrows, nr, nc);
+	inline MatrixView<T> Matrix<T>::extract(int r0, int nr, int c0, int nc) const {
+		return MatrixView<T>(pos(r0, c0), nrows, nr, nc);
 	}
 
 	template<typename T>
-	Sequence<T> FastMatrix<T>::subDiagonal(int pos) const {
-		if (pos >= m_ncols) {
+	Sequence<T> MatrixView<T>::subDiagonal(int pos) const {
+		if (pos >= ncols) {
 			return Sequence<T>();
 		}
-		if (-pos >= m_nrows) {
+		if (-pos >= nrows) {
 			return Sequence<T>();
 		}
-		int beg = 0, inc = 1 + m_ldim;
+		int beg = 0, inc = 1 + lda;
 		int n;
 		if (pos > 0) {
-			beg += pos * m_ldim;
-			n =std::min(m_nrows, m_ncols - pos);
+			beg += pos * lda;
+			n =std::min(nrows, ncols - pos);
 		}
 		else if (pos < 0) {
 			beg -= pos;
-			n = std::min(m_nrows + pos, m_ncols);
+			n = std::min(nrows + pos, ncols);
 		}
 		else {
-			n = std::min(m_nrows, m_ncols);
+			n = std::min(nrows, ncols);
 		}
-		return Sequence<T>(m_data+beg, m_data+beg + inc * n, inc);
+		return Sequence<T>(data+beg, data+beg + inc * n, inc);
 	}
 
 	template<typename T>
 	inline int Matrix<T>::size()const {
-		return m_nrows * m_ncols;
+		return nrows * ncols;
 	}
 
 	template<typename T>
 	Matrix<T>::Matrix(int nrows, int ncols)
-		:m_data(new T[nrows * ncols]), m_nrows(nrows), m_ncols(ncols)
+		:data(alloc(nrows, ncols)), nrows(nrows), ncols(ncols)
 	{
 	}
 
 	template<typename T>
 	template<class Fn>
 	Matrix<T>::Matrix(int nrows, int ncols, Fn op) 
-		: m_data(new T[nrows * ncols]), m_nrows(nrows), m_ncols(ncols)
+		: data(alloc(nrows, ncols)), nrows(nrows), ncols(ncols)
 	{
 		for (int c = 0, j = 0; c < ncols; ++c) {
 			for (int r=0; r<nrows; ++r, ++j)
-				m_data[j]=op(r,c);
+				data[j]=op(r,c);
 		}
 	}
 
 	template<typename T>
 	Matrix<T>::Matrix(const Matrix<T>& matrix)
+		: data(alloc(matrix.nrows, matrix.ncols)), nrows(matrix.nrows), ncols(matrix.ncols)
 	{
-		int size = matrix.m_nrows * matrix.m_ncols;
-		m_data = new T[size];
-		for (int i = 0; i < size; ++i) {
-			m_data[i] = matrix.m_data[i];
-		}
-		m_nrows = matrix.m_nrows;
-		m_ncols = matrix.m_ncols;
-
+		int size = ncols * nrows;
+		if (size != 0)
+			std::memcpy(data, matrix.data, size * sizeof(T));
 	}
 
 	template<typename T>
 	Matrix<T>& Matrix<T>::operator=(const Matrix<T>& matrix)
 	{
 		if (this != &matrix) {
-			int size = matrix.m_nrows * matrix.m_ncols;
-			if (nullptr != m_data)
-				delete[] m_data;
-			m_data = new T[size];
-			for (int i = 0; i < size; ++i) {
-				m_data[i] = matrix.m_data[i];
+			int size = matrix.nrows * matrix.ncols;
+			int cursize = nrows * ncols;
+			if (size == 0 && nullptr != data) {
+				delete[] data;
+				data = nullptr;
 			}
-			m_nrows = matrix.m_nrows;
-			m_ncols = matrix.m_ncols;
+			else if (cursize == size) {
+				std::memcpy(data, matrix.data, size * sizeof(T));
+			}
+			else {
+				delete[] data;
+				data = new T[size];
+				std::memcpy(data, matrix.data, size * sizeof(T));
+			}
+			nrows = matrix.nrows;
+			ncols = matrix.ncols;
 		}
 		return *this;
 	}
 
 	template<typename T>
+	void Matrix<T>::copy(const Matrix<T>& matrix)
+	{
+		if (this != &matrix) {
+			if (nrows != matrix.nrows || ncols != matrix.ncols)
+				throw std::exception();
+			if (data == nullptr)
+				return;
+			int size = nrows * ncols;
+			std::memcpy(data, matrix.data, size * sizeof(T));
+		}
+	}
+
+	template<typename T>
 	Matrix<T>::~Matrix() {
-		if (nullptr != m_data)
-			delete[] m_data;
+		if (nullptr != data)
+			delete[] data;
 	}
 
 	template<>
@@ -356,7 +386,7 @@ namespace NUMCPP {
 		std::uniform_real_distribution<double> dist(1.0, 10.0);
 		int sz = size();
 		for (int u = 0; u < sz; ++u)
-			m_data[u] = dist(mt);
+			data[u] = dist(mt);
 	}
 
 	template<typename T>
@@ -364,17 +394,17 @@ namespace NUMCPP {
 	{
 		int sz = size();
 		for (int u = 0; u < sz; ++u)
-			m_data[u] = x;
+			data[u] = x;
 		return *this;
 	}
 
 	template<typename T>
-	Matrix<T> transpose(const FastMatrix<T>& M)
+	Matrix<T> transpose(const MatrixView<T>& M)
 	{
 		int nr = M.getNrows(), nc = M.getNcols();
 		Matrix<T> R(nc, nr);
 		NUMCPP::SequenceIterator<T> rows = M.rowsIterator();
-		T* ptr = R.m_data;
+		T* ptr = R.data;
 		while (rows.hasNext()) {
 			rows.next().copyTo(ptr);
 			ptr += nc;
@@ -389,11 +419,11 @@ namespace NUMCPP {
 	}
 
 	template<typename T>
-	std::ostream& operator<< (std::ostream& stream, const FastMatrix<T>& matrix) {
+	std::ostream& operator<< (std::ostream& stream, const MatrixView<T>& matrix) {
 		if (!matrix.isEmpty())
-			for (int i = 0; i < matrix.m_nrows; ++i) {
+			for (int i = 0; i < matrix.nrows; ++i) {
 				stream << matrix(i, 0);
-				for (int j = 1; j < matrix.m_ncols; ++j)
+				for (int j = 1; j < matrix.ncols; ++j)
 					stream << '\t' << matrix(i, j);
 				stream << "\n\r";
 			}
@@ -401,7 +431,7 @@ namespace NUMCPP {
 	}
 
 	template<typename T>
-	void FastMatrix<T>::set(T* C, int ldc, int m, int n, T value) {
+	void MatrixView<T>::set(T* C, int ldc, int m, int n, T value) {
 		T* cstart = C;
 		T* const end = C + ldc * n;
 		while (cstart != end) {
@@ -415,33 +445,61 @@ namespace NUMCPP {
 
 	template<typename T>
 	template<class Fn>
-	void FastMatrix<T>::set(Fn fn)const
+	void MatrixView<T>::set(Fn fn)const
 	{
-		T* data = m_data;
-		for (int c = 0; c < m_ncols; ++c) {
-			T* datac = data;
-			for (int r = 0; r < m_nrows; ++r)
-				*datac++ = fn(r, c);
-			data += m_ldim;
+		T* cdata = data;
+		for (int c = 0; c < ncols; ++c) {
+			T* cur = cdata;
+			for (int r = 0; r < nrows; ++r)
+				*cur++ = fn(r, c);
+			cdata += lda;
 		}
 	}
 
 	template<typename T>
-	void FastMatrix<T>::mul(T* C, int ldc, int m, int n, T value) {
-		if (value == NUMCPP::CONSTANTS<T>::one)
+	template<class Fn>
+	void MatrixView<T>::apply(Fn fn)const
+	{
+		T* cdata = data;
+		for (int c = 0; c < ncols; ++c) {
+			T* cur = cdata;
+			for (int r = 0; r < nrows; ++r) {
+				cur[r]=fn(r, c, cur[r]);
+			}
+			cdata += lda;
+		}
+	}
+
+	template<typename T>
+	template<class Fn>
+	void MatrixView<T>::applyAll(Fn fn)const
+	{
+		T* cdata = data;
+		for (int c = 0; c < ncols; ++c) {
+			T* cur = cdata;
+			for (int r = 0; r < nrows; ++r) {
+				cur[r] = fn(cur[r]);
+			}
+			cdata += lda;
+		}
+	}
+
+	template<typename T>
+	void MatrixView<T>::mul(T* C, int lda, int m, int n, T value) {
+		if (value == NUMCPP::CONSTANTS<T>::ONE)
 			return;
-		if (value == NUMCPP::CONSTANTS<T>::zero) {
-			set(m, n, value, C, ldc);
+		if (value == NUMCPP::CONSTANTS<T>::ZERO) {
+			set(C, lda, m, n, value);
 			return;
 		}
 		T* cstart = C;
-		T* const end = C + ldc * n;
+		T* const end = C + lda * n;
 		while (cstart != end) {
 			T* cur = cstart;
 			T* const cend = cur + m;
 			while (cur != cend)
 				*cur++ *= value;
-			cstart += ldc;
+			cstart += lda;
 		}
 	}
 

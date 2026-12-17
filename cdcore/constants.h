@@ -6,80 +6,77 @@
 #include <cmath>
 namespace NUMCPP {
 
-	template<typename T>
-	struct CONSTANTS {
+    template<typename T>
+    struct CONSTANTS {
 
-	public:
+    public:
 
-		static const T zero;
+        static const T ZERO;
 
-        static const T one;
+        static const T ONE;
 
-        static const T two;
-        
-        static const T half;
+        static const T TWO;
 
-        static const T radix;
+        static const T HALF;
 
-        static const T safe_min;
+        static const T RADIX;
 
-        static const T safe_max;
+        static const T SAFE_MIN;
 
-        static const T huge;
+        static const T SAFE_MAX;
 
-        static const T tiny;
+        static const T HUGE;
 
-        static const T tsml, tbig, ssml, sbig;
+        static const T TINY;
+
+        static const T TSML, TBIG, SSML, SBIG;
 
     };
 
 
     template <>
-    inline const double CONSTANTS<double>::zero = 0;
+    inline const double CONSTANTS<double>::ZERO = 0;
 
     template <>
-    inline const double CONSTANTS<double>::one=1;
+    inline const double CONSTANTS<double>::ONE = 1;
 
     template <>
-    inline const double CONSTANTS<double>::two = 2;
+    inline const double CONSTANTS<double>::TWO = 2;
 
     template <>
-    inline const double CONSTANTS<double>::half = 0.5;
+    inline const double CONSTANTS<double>::HALF = 0.5;
 
     template <typename T>
-    inline const T CONSTANTS<T>::radix=std::numeric_limits<T>::radix;
-    
-    template <typename T>
-    inline const T CONSTANTS<T>::safe_min= std::pow<T>(radix, std::min(std::numeric_limits<T>::min_exponent - 1,
-            1 - std::numeric_limits<T>::max_exponent));
+    inline const T CONSTANTS<T>::RADIX = std::numeric_limits<T>::radix;
 
     template <typename T>
-    inline const T CONSTANTS<T>::safe_max=std::pow<T>(radix, std::max(std::numeric_limits<T>::max_exponent - 1,
-            1 - std::numeric_limits<T>::min_exponent));
-    
-    template <typename T>
-    inline const T CONSTANTS<T>::tiny=std::numeric_limits<T>::min();
+    inline const T CONSTANTS<T>::SAFE_MIN = std::pow<T>(RADIX, std::min(std::numeric_limits<T>::min_exponent - 1,
+        1 - std::numeric_limits<T>::max_exponent));
 
     template <typename T>
-    inline const T CONSTANTS<T>::huge= std::numeric_limits<T>::max();
+    inline const T CONSTANTS<T>::SAFE_MAX = std::pow<T>(RADIX, std::max(std::numeric_limits<T>::max_exponent - 1,
+        1 - std::numeric_limits<T>::min_exponent));
+
+    template <typename T>
+    inline const T CONSTANTS<T>::TINY = std::numeric_limits<T>::min();
+
+    template <typename T>
+    inline const T CONSTANTS<T>::HUGE = std::numeric_limits<T>::max();
 
     template <>
-    inline const double CONSTANTS<double>::tsml = std::pow<double>(radix, std::ceil(
+    inline const double CONSTANTS<double>::TSML = std::pow<double>(RADIX, std::ceil(
         std::numeric_limits<double>::min_exponent - 1) * 0.5);
-    
+
     template <>
-    inline const double CONSTANTS<double>::tbig = std::pow<double>(radix, std::floor(
+    inline const double CONSTANTS<double>::TBIG = std::pow<double>(RADIX, std::floor(
         std::numeric_limits<double>::max_exponent - std::numeric_limits < double>::digits + 1) * 0.5);
-    
+
     template <>
-    inline const double CONSTANTS<double>::ssml = std::pow<double>(radix, -std::floor(
+    inline const double CONSTANTS<double>::SSML = std::pow<double>(RADIX, -std::floor(
         std::numeric_limits<double>::min_exponent - std::numeric_limits < double>::digits) * 0.5);
-    
+
     template <>
-    inline const double CONSTANTS<double>::sbig = std::pow<double>(radix, -std::ceil(
+    inline const double CONSTANTS<double>::SBIG = std::pow<double>(RADIX, -std::ceil(
         std::numeric_limits<double>::max_exponent + std::numeric_limits < double>::digits - 1) * 0.5);
-
-
 }
-
 #endif

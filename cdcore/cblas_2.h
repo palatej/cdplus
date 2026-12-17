@@ -34,7 +34,7 @@ namespace LCPP {
             info = 9;
         if (info != 0)
             throw lcpp_exception("ger", info);
-        T zero = NUMCPP::CONSTANTS<T>::zero;
+        T zero = NUMCPP::CONSTANTS<T>::ZERO;
         if (m == 0 || n == 0 || alpha == zero)
             return;
         int jy = 0;

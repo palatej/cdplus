@@ -1,0 +1,6 @@
+# ninja log v6
+6	19	8189434917601853	clean	8c45b54705a541e8
+20	525	8189434918017537	Benchmarks/CMakeFiles/Benchmarks.dir/Benchmarks.cpp.obj	f8a62533dd9dd9a2
+527	777	8189434923085741	Benchmarks/Benchmarks.exe	7c84f2805c45f4b3
+8	1320	8189440961805105	Benchmarks/CMakeFiles/Benchmarks.dir/Benchmarks.cpp.obj	f8a62533dd9dd9a2
+1321	1495	8189440974937209	Benchmarks/Benchmarks.exe	7c84f2805c45f4b3

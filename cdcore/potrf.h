@@ -16,6 +16,7 @@ namespace LCPP {
 		void operator()(Triangular type, NUMCPP::MatrixView<T> A);
 
 		int lowerCholesky(NUMCPP::MatrixView<T> A);
+		int lowerCholesky2(NUMCPP::MatrixView<T> A);
 		int upperCholesky(NUMCPP::MatrixView<T> A);
 
 		void ZeroOtherTriangle(Triangular type, NUMCPP::MatrixView<T> A);
@@ -39,36 +40,60 @@ namespace LCPP {
 		T* a = A.ptr();
 		int n = A.getNrows();
 		int lda = A.getColumnIncrement();
+		T zero = NUMCPP::CONSTANTS<T>::ZERO;
+		T one = NUMCPP::CONSTANTS<T>::ONE;
 
-		NUMCPP::Sequence<T> col=A.column(0);
 		for (int j = 0; j < n; j++) {
 			int jlda = lda * j;
-			double d = a[j + jlda];
-			if (!(d > 0.0)) { // ok for NaN
+			T d = a[j + jlda];
+			if (!(d > zero)) { // ok for NaN
 				return j + 1;
 			}
 			d = std::sqrt(d);
 			a[j + jlda] = d;
 
 			// J column under the diagonal : division by L(j,j)
-			col.begin_shrink().mul(1 / d);
-			//for (int i = j + 1; i < n; i++) {
-			//	a[i + jlda] /= d;
-			//}
-			// Update of the remaining block, contiguous acces
-			NUMCPP::Sequence<T> ncol = col;
-			for (int c = j + 1; c < n; c++) {
-				ncol.slide(lda);
-				double ljc = a[c + jlda];
-				ncol.addAY(-ljc, col);
+			for (int i = j + 1; i < n; i++) {
+				a[i + jlda] /= d;
 			}
-			//for (int c = j + 1; c < n; c++) {
-			//	int clda = c * lda;
-			//	double ljc = a[c + jlda];
-			//	for (int i = c; i < n; i++) {
-			//		a[i + clda] -= a[i + jlda] * ljc;
-			//	}
-			//}
+			// Update of the remaining block, contiguous acces
+			for (int c = j + 1; c < n; c++) {
+				int clda = c * lda;
+				T ljc = a[c + jlda];
+				for (int i = c; i < n; i++) {
+					a[i + clda] -= a[i + jlda] * ljc;
+				}
+			}
+		}
+
+		return 0;
+	}
+
+	template<typename T>
+	int POTRF<T>::lowerCholesky2(NUMCPP::MatrixView<T> A) {
+		T* a = A.ptr();
+		int n = A.getNrows();
+		int lda = A.getColumnIncrement();
+		T one = NUMCPP::CONSTANTS<T>::ONE;
+		T zero = NUMCPP::CONSTANTS<T>::ZERO;
+
+		NUMCPP::Sequence<T> col = A.column(0);
+		for (int j = 0; j < n; j++) {
+			T d = col(0);
+			if (!(d > zero)) { // ok for NaN
+				return j + 1;
+			}
+			d = std::sqrt(d);
+			col(0) = d; //j
+			col.begin_shrink().mul(one / d); // j+1 -> n
+			// Update of the remaining block, contiguous acces
+			NUMCPP::Sequence<T> ncol = col, jcol = col;
+			while (!jcol.isEmpty()) {
+				T ljc = jcol(0); 
+				ncol.slide(lda).addAY(-ljc, jcol);
+				ncol.begin_shrink();
+				jcol.begin_shrink();
+			};
 			col.slide(lda); // next column
 		}
 		return 0;
@@ -80,10 +105,11 @@ namespace LCPP {
 		T* a = A.ptr();
 		int n = A.getNrows();
 		int lda = A.getColumnIncrement();
+		T zero = NUMCPP::CONSTANTS<T>::ZERO;
 
 		for (int j = 0; j < n; j++) {
-			double d = a[j + j * lda];
-			if (!(d > 0.0)) {
+			T d = a[j + j * lda];
+			if (!(d > zero)) {
 				return j + 1;
 			}
 			d = std::sqrt(d);
@@ -95,7 +121,7 @@ namespace LCPP {
 			}
 			// Mise à jour du bloc restant (triangle supérieur)
 			for (int c = j + 1; c < n; c++) {
-				double ujc = a[j + c * lda];
+				T ujc = a[j + c * lda];
 				for (int r = j + 1; r <= c; r++) {
 					a[r + c * lda] -= a[j + r * lda] * ujc;
 				}

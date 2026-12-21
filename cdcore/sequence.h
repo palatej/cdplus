@@ -16,8 +16,6 @@ namespace NUMCPP {
         None, Sum, NegSum, Zero
     };
 
-    template <typename T>
-    struct SequenceIterator;
 
     /// <summary>
     /// Sequence of elements of type T that cannot be modified
@@ -27,7 +25,7 @@ namespace NUMCPP {
     template <typename T>
     struct Sequence
     {
-        struct ConstIterator {
+         struct ConstIterator {
 
             using iterator_category = std::input_iterator_tag;
             using difference_type = std::ptrdiff_t;
@@ -46,7 +44,7 @@ namespace NUMCPP {
             }
 
             //++T
-            ConstIterator operator++() {
+            ConstIterator& operator++() {
                 mPtr += mInc;
                 return *this;
             }
@@ -93,7 +91,7 @@ namespace NUMCPP {
             }
 
             //++T
-            Iterator operator++() {
+            Iterator& operator++() {
                 mPtr += mInc;
                 return *this;
             }
@@ -124,16 +122,10 @@ namespace NUMCPP {
 
         }
 
-        Sequence(T* p0, T* p1, int inc) :data(p0), inc(inc) {
-            n = (p1 - p0) / inc;
-        }
-        Sequence(T* p0, T* p1) :data(p0), inc(1), n(p1 - p0) {
+        Sequence(T* p0, int n, int inc) :data(p0), n(n), inc(inc) {
         }
 
-        Sequence(T* p0, int n, int inc) :data(p0), inc(inc), n(n) {
-        }
-
-        Sequence(T* p0, int n) :data(p0), inc(1), n(n) {
+        Sequence(T* p0, int n) :data(p0), n(n), inc(1) {
         }
 
         bool isEmpty() const {
@@ -328,9 +320,8 @@ namespace NUMCPP {
     private:
 
         T* data;
-        int inc;
         int n;
-
+        int inc;
     };
 
 
@@ -563,6 +554,30 @@ namespace NUMCPP {
     }
 
     template<>
+    inline void Sequence<long double>::rand() const {
+        std::random_device rd;
+        std::mt19937 mt(rd());
+        std::uniform_real_distribution<long double> dist(0, 1);
+        long double* x = data, * const e = x + inc * n;
+        while (e != x) {
+            *x = dist(mt);
+            x += inc;
+        }
+    }
+    
+    template<>
+    inline void Sequence<float>::rand() const {
+        std::random_device rd;
+        std::mt19937 mt(rd());
+        std::uniform_real_distribution<float> dist(0, 1);
+        float* x = data, * const e = x + inc * n;
+        while (e != x) {
+            *x = dist(mt);
+            x += inc;
+        }
+    }
+
+    template<>
     inline void DataBlock<double>::rand() {
         all().rand();
     }
@@ -638,6 +653,7 @@ namespace NUMCPP {
             data[i] += a * Y.data[j];
         }
     }
+    
 
     template<typename T>
     inline T Sequence<T>::asum()const {

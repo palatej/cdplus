@@ -46,17 +46,16 @@ namespace NUMCPP {
 		}
 
 		Sequence<T> row(int row) const {
-			return Sequence<T>(data + row, data + row + lda * ncols, lda);
+			return Sequence<T>(data + row, ncols, lda);
 		}
 
 		Sequence<T> column(int col) const {
-			int start = col * lda;
-			return Sequence<T>(data + start, data + start + nrows);
+			return Sequence<T>(data+col*lda, nrows,1);
 		}
 
 		Sequence<T> diagonal() const {
 			int n = std::min(nrows, ncols), inc = 1 + lda;
-			return Sequence<T>(data, data + inc * n, inc);
+			return Sequence<T>(data, n, inc);
 		}
 
 		Sequence<T> subDiagonal(int pos) const;
@@ -302,7 +301,7 @@ namespace NUMCPP {
 		else {
 			n = std::min(nrows, ncols);
 		}
-		return Sequence<T>(data+beg, data+beg + inc * n, inc);
+		return Sequence<T>(data+beg, n, inc);
 	}
 
 	template<typename T>

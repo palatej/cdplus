@@ -7,14 +7,19 @@
 #include "arima.h"
 #include "getf2.h"
 #include "getrs.h"
+#include "trtrs.h"
 
 #include "matrix.h"
 #include "potrf.h"
 
+
 using namespace NUMCPP;
 using namespace CD_STATS;
 
-CONSTANTS<double> cnt;
+typedef float REAL;
+
+CONSTANTS<REAL> cnt;
+CONSTANTS<double> dcnt;
 
 int main() {
 
@@ -28,22 +33,65 @@ int main() {
 		A.all().applyAll(fn);
 	}
 
-	double a[9] = { 4, 12, -16, 12, 37, -43, -16, -43, 98 };
-	double b[3] = { 1, 2, 3 };
+	REAL a[25] = { 191, 117, 4, 3, 73, 117, 111, 60, -2, 13, 4, 60, 116, -8, -12, 3, -2, -8, 28, 2, 73, 13, -12, 2, 106 };
+	REAL b[5] = { 1, 2, 3, 4, 5 };
+	int dim = 5;
+//	const int K = 10;
+	const int K = 100000000;
 
-	Matrix<double> S(3, 3, [&](int i, int j) {return a[i + 3 * j];}), Q(3, 3);
+	Matrix<REAL> S(dim, dim, [&](int i, int j) {return a[i + dim * j];}), Q(dim, dim);
 	const auto start = std::chrono::steady_clock::now();
 
-	LCPP::POTRF<double> potrf;
-	for (int i = 0; i < 1000000000; ++i) {
+	LCPP::POTRF<REAL> potrf;
+	for (int i = 0; i < K; ++i) {
 		Q.copy(S);
 		potrf(LCPP::Triangular::LOWER, Q.all());
 	}
 	const auto end = std::chrono::steady_clock::now();
-	potrf(LCPP::Triangular::LOWER, S.all());
-	potrf.ZeroOtherTriangle(LCPP::Triangular::LOWER, S.all());
+	potrf.ZeroOtherTriangle(LCPP::Triangular::LOWER, Q.all());
 	const auto int_ms = std::chrono::duration_cast<std::chrono::milliseconds>(end - start);
-	std::cout << int_ms.count() << std::endl << S << Q << std::endl;
+	std::cout << int_ms.count() << std::endl << Q << std::endl;
+
+	const auto start2 = std::chrono::steady_clock::now();
+	for (int i = 0; i < K; ++i) {
+		Q.copy(S);
+		potrf.lowerCholesky2(Q.all());
+	}
+	const auto end2 = std::chrono::steady_clock::now();
+	potrf.ZeroOtherTriangle(LCPP::Triangular::LOWER, Q.all());
+	const auto int_ms2 = std::chrono::duration_cast<std::chrono::milliseconds>(end2 - start2);
+	std::cout << int_ms2.count() << std::endl << Q << std::endl;
+
+	REAL* px = new REAL[100];
+	NUMCPP::Sequence<REAL> x(px, 100, 1);
+	REAL* py = new REAL[100];
+	NUMCPP::Sequence<REAL> y(py, 100, 1);
+	x.rand();
+	const auto start3 = std::chrono::steady_clock::now();
+	LCPP::COPY<REAL> copy;
+	LCPP::AXPY<REAL> axpy;
+	for (int i = 0; i < K; ++i) {
+		copy(x.length(), x.cstart(), y.start());
+		axpy(x.length(), (REAL) 1.1, x.cstart(), y.start());
+		axpy(x.length(), (REAL) - 1.1, x.cstart(), y.start());
+	}
+	const auto end3 = std::chrono::steady_clock::now();
+	const auto int_ms3 = std::chrono::duration_cast<std::chrono::milliseconds>(end3 - start3);
+	std::cout << int_ms3.count()  << std::endl;
+	delete[] px;
+	delete[] py;
+
+	LCPP::GEMV<REAL> gemv;
+	LCPP::GER<REAL> ger;
+	LCPP::TRMV<REAL> trmv;
+	LCPP::TRSV<REAL> trsv;
+	LCPP::SYR<REAL> syr;
+	LCPP::SYMV<REAL> symv;
+	LCPP::TRSM<REAL> trsm;
+	LCPP::TRMM<REAL> trmm;
+	LCPP::GEMM<REAL> gemm;
+	LCPP::TRTRS<REAL> trtrs;
+
 }
 
 
@@ -154,6 +202,6 @@ int main2() {
 	const auto end3 = std::chrono::steady_clock::now();
 	const auto int_ms3 = std::chrono::duration_cast<std::chrono::milliseconds>(end3 - start3);
 	std::cout << int_ms3.count() << "  " << std::endl;
-
+	return 0;
 }
 

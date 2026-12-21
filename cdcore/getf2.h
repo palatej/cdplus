@@ -34,7 +34,9 @@ namespace LCPP {
     class GETF2 {
     public:
 
-        GETF2() {}
+        GETF2(){ 
+            m_info = 0;
+        }
 
         void operator()(NUMCPP::MatrixView<T> A, NUMCPP::Sequence<T> pivots);
 

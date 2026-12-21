@@ -15,7 +15,7 @@ namespace LCPP {
     class GETRS {
     public:
 
-        GETRS() {}
+        GETRS() { m_info = 0; }
 
         void operator()(bool tA, int n, int nrhs, const T* A, int lda, int* piv, T* B, int ldb);
  

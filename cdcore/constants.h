@@ -78,5 +78,29 @@ namespace NUMCPP {
     template <>
     inline const double CONSTANTS<double>::SBIG = std::pow<double>(RADIX, -std::ceil(
         std::numeric_limits<double>::max_exponent + std::numeric_limits < double>::digits - 1) * 0.5);
+
+    template <>
+    inline const float CONSTANTS<float>::ZERO = 0;
+
+    template <>
+    inline const float CONSTANTS<float>::ONE = 1;
+
+    template <>
+    inline const float CONSTANTS<float>::TWO = 2;
+
+    template <>
+    inline const float CONSTANTS<float>::HALF = 0.5;
+
+    template <>
+    inline const long double CONSTANTS<long double>::ZERO = 0;
+
+    template <>
+    inline const long double CONSTANTS<long double>::ONE = 1;
+
+    template <>
+    inline const long double CONSTANTS<long double>::TWO = 2;
+
+    template <>
+    inline const long double CONSTANTS<long double>::HALF = 0.5;
 }
 #endif

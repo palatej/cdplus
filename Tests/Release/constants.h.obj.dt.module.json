@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "Release\\constants.h.obj.dt.obj",
+            "outputs": [
+                "Release\\constants.h.obj.dt.module.json",
+                "Release\\constants.h.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

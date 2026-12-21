@@ -1,0 +1,157 @@
+﻿  polynomial.cpp
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(38,44): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source '../cdcore/polynomial.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(41,44): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source '../cdcore/polynomial.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(44,44): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source '../cdcore/polynomial.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(47,44): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source '../cdcore/polynomial.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(50,34): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source '../cdcore/polynomial.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(53,34): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source '../cdcore/polynomial.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(57,34): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source '../cdcore/polynomial.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(61,34): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source '../cdcore/polynomial.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(64,34): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source '../cdcore/polynomial.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(67,44): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source '../cdcore/polynomial.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(71,44): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source '../cdcore/polynomial.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(75,44): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source '../cdcore/polynomial.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(79,44): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source '../cdcore/polynomial.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\polynomial.cpp(180,14): error C2955: 'std::complex' : l'utilisation de classe modèle requiert une liste d'arguments modèle
+      C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\include\complex(1324,7):
+      voir la déclaration de 'std::complex'
+  
+  rd.cpp
+  arima.cpp
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(38,44): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source '../cdstats/arima.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(41,44): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source '../cdstats/arima.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(44,44): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source '../cdstats/arima.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(47,44): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source '../cdstats/arima.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(50,34): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source '../cdstats/arima.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(53,34): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source '../cdstats/arima.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(57,34): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source '../cdstats/arima.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(61,34): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source '../cdstats/arima.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(64,34): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source '../cdstats/arima.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(67,44): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source '../cdstats/arima.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(71,44): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source '../cdstats/arima.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(75,44): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source '../cdstats/arima.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(79,44): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source '../cdstats/arima.cpp')
+  
+  Tests.cpp
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(38,44): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source 'Tests.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(41,44): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source 'Tests.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(44,44): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source 'Tests.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(47,44): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source 'Tests.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(50,34): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source 'Tests.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(53,34): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source 'Tests.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(57,34): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source 'Tests.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(61,34): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source 'Tests.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(64,34): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source 'Tests.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(67,44): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source 'Tests.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(71,44): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source 'Tests.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(75,44): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source 'Tests.cpp')
+  
+C:\Users\palat\source\repos\cdplus\cdcore\constants.h(79,44): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source 'Tests.cpp')
+  
+C:\Users\palat\source\repos\cdplus\Tests\Tests.cpp(101,16): error C2514: 'std::complex' : le modèle de classe ne peut pas être construit
+      C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\include\complex(1324,7):
+      voir la déclaration de 'std::complex'
+  
+C:\Users\palat\source\repos\cdplus\Tests\Tests.cpp(103,3): error C2678: '+=' binaire : aucun opérateur trouvé qui accepte un opérande de partie gauche de type 'std::complex' (ou il n'existe pas de conversion acceptable)
+      C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\include\complex(1370,27):
+      est peut-être 'std::complex<_Ty> &std::complex<_Ty>::operator +=(const std::complex<_Ty> &)'
+          C:\Users\palat\source\repos\cdplus\Tests\Tests.cpp(103,3):
+          'std::complex<_Ty> &std::complex<_Ty>::operator +=(const std::complex<_Ty> &)' : impossible de convertir un pointeur 'this' de 'std::complex' en 'std::complex<_Ty> &'
+              C:\Users\palat\source\repos\cdplus\Tests\Tests.cpp(103,3):
+              Raison : impossible de convertir de 'std::complex' en 'std::complex<_Ty>'
+              C:\Users\palat\source\repos\cdplus\Tests\Tests.cpp(103,3):
+              La conversion requiert un second constructeur ou opérateur de conversion défini par l'utilisateur
+      C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\include\complex(1348,27):
+      ou       'std::complex<_Ty> &std::complex<_Ty>::operator +=(const _Ty &)'
+          C:\Users\palat\source\repos\cdplus\Tests\Tests.cpp(103,3):
+          'std::complex<_Ty> &std::complex<_Ty>::operator +=(const _Ty &)' : impossible de convertir un pointeur 'this' de 'std::complex' en 'std::complex<_Ty> &'
+              C:\Users\palat\source\repos\cdplus\Tests\Tests.cpp(103,3):
+              Raison : impossible de convertir de 'std::complex' en 'std::complex<_Ty>'
+              C:\Users\palat\source\repos\cdplus\Tests\Tests.cpp(103,3):
+              La conversion requiert un second constructeur ou opérateur de conversion défini par l'utilisateur
+      C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\include\complex(1391,27):
+      ou       'std::complex<_Ty> &std::complex<_Ty>::operator +=<double>(const std::complex<double> &)'
+          C:\Users\palat\source\repos\cdplus\Tests\Tests.cpp(103,3):
+          'std::complex<_Ty> &std::complex<_Ty>::operator +=<double>(const std::complex<double> &)' : impossible de convertir un pointeur 'this' de 'std::complex' en 'std::complex<_Ty> &'
+              C:\Users\palat\source\repos\cdplus\Tests\Tests.cpp(103,3):
+              Raison : impossible de convertir de 'std::complex' en 'std::complex<_Ty>'
+              C:\Users\palat\source\repos\cdplus\Tests\Tests.cpp(103,3):
+              La conversion requiert un second constructeur ou opérateur de conversion défini par l'utilisateur
+      C:\Users\palat\source\repos\cdplus\Tests\Tests.cpp(103,3):
+      lors de la tentative de mise en correspondance de la liste des arguments '(std::complex, std::complex<double>)'
+  

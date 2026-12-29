@@ -2,7 +2,7 @@
 #define __polynomials_h
 
 #include "rdvector.h"
-#include <sequence.h>
+#include "sequence.h"
 #include <ostream>
 #include <complex>
 

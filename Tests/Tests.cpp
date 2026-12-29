@@ -11,6 +11,10 @@
 
 #include "matrix.h"
 #include "potrf.h"
+#include "potrs.h"
+#include "sytrs.h"
+#include "sytf2.h"
+#include "cdrandom.h"
 
 
 using namespace NUMCPP;
@@ -22,6 +26,11 @@ CONSTANTS<REAL> cnt;
 CONSTANTS<double> dcnt;
 
 int main() {
+
+	CRND::Xoschiro128 myRnd(time(NULL));
+	double w=myRnd.nextDouble();
+
+	std::cout << w << std::endl;
 
 	int m = 100, n = 100;
 	Matrix<double> A(m, n);
@@ -37,7 +46,7 @@ int main() {
 	REAL b[5] = { 1, 2, 3, 4, 5 };
 	int dim = 5;
 //	const int K = 10;
-	const int K = 100000000;
+	const int K = 1000;
 
 	Matrix<REAL> S(dim, dim, [&](int i, int j) {return a[i + dim * j];}), Q(dim, dim);
 	const auto start = std::chrono::steady_clock::now();
@@ -91,6 +100,9 @@ int main() {
 	LCPP::TRMM<REAL> trmm;
 	LCPP::GEMM<REAL> gemm;
 	LCPP::TRTRS<REAL> trtrs;
+	LCPP::POTRS<REAL> potrs;
+	LCPP::SYTRS<REAL> sytrs;
+	LCPP::SYTF2<REAL> sytf2;
 
 }
 

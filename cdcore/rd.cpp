@@ -1,3 +1,4 @@
+#include "pch.h"
 #include "rdvector.h"
 
 using namespace NUMCPP;

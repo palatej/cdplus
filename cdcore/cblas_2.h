@@ -2,7 +2,6 @@
 #define __cblas_2_h
 
 #include "cblas_1.h"
-
 namespace LCPP {
 
     /**
@@ -307,7 +306,6 @@ namespace LCPP {
     // * symmetric and only the triangle given by uplo ('U' or 'L') is
     // * referenced and updated. Any non-zero increment is accepted for x.
     // *
-    // * To be pasted into Blas2 (it uses Blas2's private is(char, char) helper).
     // */
     template <typename T>
     struct SYR {
@@ -348,7 +346,6 @@ namespace LCPP {
     // * triangle given by uplo ('U' or 'L') is referenced. Any non-zero
     // * increment is accepted for x and y.
     // *
-    // * To be pasted into Blas2 (it uses Blas2's private is(char, char) helper).
     // */
     template <typename T>
     struct SYMV {

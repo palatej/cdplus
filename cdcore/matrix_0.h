@@ -16,7 +16,7 @@ namespace LCPP {
 
 	struct lcpp_exception : std::exception {
 	public:
-		lcpp_exception(const std::string routine, int info) :m_routine(routine), m_info(info) {}
+		lcpp_exception(const std::string routine, int info=-1) :m_routine(routine), m_info(info) {}
 
 		const std::string& source()const { return m_routine; }
 		int info()const { return m_info; }

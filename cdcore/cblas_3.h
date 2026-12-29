@@ -3,6 +3,7 @@
 
 #include <algorithm>
 #include "matrix_0.h"
+#include "cblas_2.h"
 
 namespace LCPP {
 

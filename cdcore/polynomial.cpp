@@ -1,4 +1,5 @@
 #include <iostream>
+#include "pch.h"
 
 #include "polynomials.h"
 
@@ -177,7 +178,7 @@ std::complex<double> Polynomial::evaluateAt(const std::complex<double>&  x)const
 		fr = tr;
 		fi = ti;
 	}
-	return std::complex(fr, fi);
+	return std::complex<double>(fr, fi);
 }
 
 std::complex<double> Polynomial::evaluateAtFrequency(double w)const {
